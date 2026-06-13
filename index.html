@@ -1,67 +1,132 @@
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    // 1. Lấy các phần tử HTML sau khi trang đã tải xong
-    const noBtn = document.getElementById("no");
-    const yesBtn = document.getElementById("yes");
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do you love me?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe4e1, #ffb6c1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+        h1 {
+            color: #ff4f81;
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .container-btn {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            min-height: 60px;
+        }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #yes {
+            background-color: #ff4f81;
+            color: white;
+        }
+        #yes:hover {
+            transform: scale(1.1);
+        }
+        #no {
+            background-color: #ffffff;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
 
-    const messages = [
-        "Ơ kìa 😝",
-        "Suy nghĩ lại đi 🥺",
-        "Tớ biết cậu muốn bấm Đồng ý mà 😆",
-        "Nút này hỏng rồi 🤭",
-        "Không được từ chối đâu ❤️",
-        "Cho tớ một cơ hội nha 🌷",
-        " Không làm người iu tớ là tớ chan cậu đó 😆"
-    ];
+    <h1>Cậu làm người yêu tớ nhé? 🥰</h1>
 
-    // 2. Hàm xử lý di chuyển nút "Không"
-    function moveButton() {
-        const maxX = window.innerWidth - noBtn.offsetWidth - 20;
-        const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+    <div class="container-btn">
+        <button id="yes">Đồng ý chiền luôn! ❤️</button>
+        <button id="no">Không nha 😜</button>
+    </div>
 
-        noBtn.style.position = "fixed";
-        noBtn.style.left = Math.random() * maxX + "px";
-        noBtn.style.top = Math.random() * maxY + "px";
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const noBtn = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
 
-        noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
-    }
+        const messages = [
+            "Ơ kìa 😝",
+            "Suy nghĩ lại đi 🥺",
+            "Tớ biết cậu muốn bấm Đồng ý mà 😆",
+            "Nút này hỏng rồi 🤭",
+            "Không được từ chối đâu ❤️",
+            "Cho tớ một cơ hội nha 🌷",
+            "Không làm người iu tớ là tớ chan cậu đó 😆"
+        ];
 
-    // 3. Gắn sự kiện cho nút "Không"
-    if (noBtn) {
-        noBtn.addEventListener("mouseover", moveButton);
-        noBtn.addEventListener("touchstart", function(e) {
-            e.preventDefault();
-            moveButton();
-        });
-        noBtn.addEventListener("click", function(e) {
-            e.preventDefault();
-            moveButton();
-        });
-    }
+        function moveButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
 
-    // 4. Gắn sự kiện cho nút "Có"
-    if (yesBtn) {
-        yesBtn.addEventListener("click", () => {
-            document.body.innerHTML = `
-                <div style="
-                    height: 100vh;
-                    display: flex;
-                    flex-direction: column;
-                    justify-content: center;
-                    align-items: center;
-                    text-align: center;
-                    background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
-                    font-family: sans-serif;
-                ">
-                    <h1 style="font-size: 50px; color: #ff4f81; margin: 0;">
-                        🥰 Yeahhhh, yêu cậu nhiều 🥰
-                    </h1>
-                    <h2 style="margin-top: 20px; color: #ff4f81; font-weight: normal;">
-                        Từ giờ cậu là người yêu tớ rồi ❤️
-                    </h2>
-                </div>
-            `;
-        });
-    }
-});
-</script>
+            noBtn.style.position = "fixed";
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
+
+            noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
+        }
+
+        if (noBtn) {
+            noBtn.addEventListener("mouseover", moveButton);
+            noBtn.addEventListener("touchstart", function(e) {
+                e.preventDefault();
+                moveButton();
+            });
+            noBtn.addEventListener("click", function(e) {
+                e.preventDefault();
+                moveButton();
+            });
+        }
+
+        if (yesBtn) {
+            yesBtn.addEventListener("click", () => {
+                document.body.innerHTML = `
+                    <div style="
+                        height: 100vh;
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: center;
+                        align-items: center;
+                        text-align: center;
+                        background: linear-gradient(135deg, #ffb6c1, #ffe4e1);
+                        font-family: sans-serif;
+                        width: 100vw;
+                    ">
+                        <h1 style="font-size: 50px; color: #ff4f81; margin: 0;">
+                            🥰 Yeahhhh, yêu cậu nhiều 🥰
+                        </h1>
+                        <h2 style="margin-top: 20px; color: #ff4f81; font-weight: normal;">
+                            Từ giờ cậu là người yêu tớ rồi ❤️
+                        </h2>
+                    </div>
+                `;
+            });
+        }
+    });
+    </script>
+
+</body>
+</html>
